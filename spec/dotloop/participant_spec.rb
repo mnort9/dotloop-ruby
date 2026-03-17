@@ -22,6 +22,33 @@ describe Dotloop::Participant do
       participants = dotloop_participant.all(profile_id: 1_234, loop_id: 76_046)
       expect(participants).to_not be_empty
       expect(participants).to all(be_a(Dotloop::Models::Participant))
+      expect(participants.first).to have_attributes(
+        full_name: 'Brian Erwin',
+        phone: '5558675309',
+        cell_phone: '5553334444'
+      )
+    end
+
+    it 'maps spaced participant keys to model attributes' do
+      allow(client).to receive(:get).and_return(
+        data: [
+          {
+            'id' => 99,
+            'fullName' => 'Jane Buyer',
+            'Phone' => '4041112222',
+            'Cell Phone' => '4043334444'
+          }
+        ]
+      )
+
+      participants = dotloop_participant.all(profile_id: 1_234, loop_id: 76_046)
+      participant = participants.first
+
+      expect(participant).to have_attributes(
+        full_name: 'Jane Buyer',
+        phone: '4041112222',
+        cell_phone: '4043334444'
+      )
     end
   end
 

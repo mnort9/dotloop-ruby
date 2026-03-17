@@ -28,7 +28,7 @@ module Dotloop
     def all(profile_id:, loop_id:)
       @client.get("/profile/#{profile_id.to_i}/loop/#{loop_id.to_i}/participant")[:data].map do |participant_attrs|
         participant_data = parse_data(participant_attrs)
-        participant = Dotloop::Models::Participant.new(participant_attrs)
+        participant = Dotloop::Models::Participant.new(participant_data)
         participant.client = client
         participant.profile_id = profile_id.to_i
         participant.loop_id = loop_id.to_i
